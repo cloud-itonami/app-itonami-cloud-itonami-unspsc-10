@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-unspsc-10
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.apiarypollinationoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-unspsc-10")
+  (:iri-base "https://itonami.cloud/ns/apiary-pollination-operations#")
+
+  (class :apiary-pollination-operations/ApiaryColony
+    (:extends [:kotoba/Resource])
+    (:implements [:apiary-pollination-operations/DomainGovernedArtifact])
+    (:primary-key :apiary-pollination-operations/colonyId)
+    (:required [:apiary-pollination-operations/colonyId :apiary-pollination-operations/colonyName :apiary-pollination-operations/speciesCode :apiary-pollination-operations/hiveLocation :apiary-pollination-operations/colonyHealthScore :apiary-pollination-operations/isQuarantineFlagged :apiary-pollination-operations/lastInspection :apiary-pollination-operations/routeId :apiary-pollination-operations/governorId])
+    (:invariant "Every ColonyHealthLog entry must have a capturedAt timestamp that is monotonically non-decreasing within a colony's log sequence; no log ent")
+    (:meaning "Enforces that colony health logs are append-only and immutable once written."))
+
+  (class :apiary-pollination-operations/PollinationRoute
+    (:extends [:kotoba/Resource])
+    (:implements [:apiary-pollination-operations/DomainGovernedArtifact])
+    (:primary-key :apiary-pollination-operations/routeId)
+    (:required [:apiary-pollination-operations/routeId :apiary-pollination-operations/routeName :apiary-pollination-operations/targetSiteAddress :apiary-pollination-operations/scheduledStart :apiary-pollination-operations/scheduledEnd :apiary-pollination-operations/estimatedYield :apiary-pollination-operations/isRouteActive])
+    (:invariant "No ActionType targeting ApiaryColony, PollinationRoute, DiseaseConcernFlag, or HarvestCoordination may execute unless the associated ApiaryO")
+    (:meaning "Ensures all mutating operations pass through the ApiaryOperationsGovernor before execution."))
+
+  (class :apiary-pollination-operations/ColonyHealthLog
+    (:extends [:kotoba/Resource])
+    (:implements [:apiary-pollination-operations/DomainGovernedArtifact])
+    (:primary-key :apiary-pollination-operations/logEntryId)
+    (:required [:apiary-pollination-operations/logEntryId :apiary-pollination-operations/observationType :apiary-pollination-operations/sensorReading :apiary-pollination-operations/confidenceLevel :apiary-pollination-operations/capturedAt :apiary-pollination-operations/isAnomalous :apiary-pollination-operations/colonyId])
+    (:invariant "A PollinationRoute may not be created or activated if the linked ApiaryColony has isQuarantineFlagged set to true.")
+    (:meaning "Prevents pollination routes from being scheduled with quarantine-flagged colonies."))
+
+  (class :apiary-pollination-operations/DiseaseConcernFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:apiary-pollination-operations/DomainGovernedArtifact])
+    (:primary-key :apiary-pollination-operations/flagId)
+    (:required [:apiary-pollination-operations/flagId :apiary-pollination-operations/concernType :apiary-pollination-operations/severityLevel :apiary-pollination-operations/raisedAt :apiary-pollination-operations/isResolved :apiary-pollination-operations/governorApprovalRef :apiary-pollination-operations/colonyId])
+    (:invariant "For every HarvestCoordination or DiseaseConcernFlag created, the ApiaryOperationsGovernor's auditLedgerEntries count must increment by exact")
+    (:meaning "Guarantees that every harvest and disease flag is recorded in the append-only audit ledger."))
+
+  (class :apiary-pollination-operations/HarvestCoordination
+    (:extends [:kotoba/Resource])
+    (:implements [:apiary-pollination-operations/DomainGovernedArtifact])
+    (:primary-key :apiary-pollination-operations/harvestId)
+    (:required [:apiary-pollination-operations/harvestId :apiary-pollination-operations/productType :apiary-pollination-operations/quantityGrams :apiary-pollination-operations/harvestedAt :apiary-pollination-operations/isAuditLedgerEntry :apiary-pollination-operations/colonyId])
+    (:invariant "The most recent ColonyHealthLog capturedAt for any ApiaryColony must be within 24 hours of the current timestamp, or the colony's isQuaranti")
+    (:meaning "Ensures colony health data does not exceed a maximum staleness threshold."))
+
+  (class :apiary-pollination-operations/ApiaryOperationsGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:apiary-pollination-operations/DomainGovernedArtifact])
+    (:primary-key :apiary-pollination-operations/governorId)
+    (:required [:apiary-pollination-operations/governorId :apiary-pollination-operations/governorState :apiary-pollination-operations/policyVersion :apiary-pollination-operations/lastStateTransition :apiary-pollination-operations/auditLedgerEntries :apiary-pollination-operations/isRoboticsEnabled])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The governance actor that gates operations, enforces policy, and maintains the audit ledger."))
+
+  (relation :apiary-pollination-operations/colonyHealthLogs
+    (:from :apiary-pollination-operations/ApiaryColony)
+    (:to :apiary-pollination-operations/ColonyHealthLog)
+    (:foreign-key :apiary-pollination-operations/colonyId))
+
+  (relation :apiary-pollination-operations/routeAssignedColony
+    (:from :apiary-pollination-operations/PollinationRoute)
+    (:to :apiary-pollination-operations/ApiaryColony)
+    (:foreign-key :apiary-pollination-operations/routeId))
+
+  (relation :apiary-pollination-operations/diseaseConcernFlags
+    (:from :apiary-pollination-operations/ApiaryColony)
+    (:to :apiary-pollination-operations/DiseaseConcernFlag)
+    (:foreign-key :apiary-pollination-operations/colonyId))
+
+  (relation :apiary-pollination-operations/harvestEvents
+    (:from :apiary-pollination-operations/ApiaryColony)
+    (:to :apiary-pollination-operations/HarvestCoordination)
+    (:foreign-key :apiary-pollination-operations/colonyId))
+
+  (relation :apiary-pollination-operations/governorOverseesColony
+    (:from :apiary-pollination-operations/ApiaryOperationsGovernor)
+    (:to :apiary-pollination-operations/ApiaryColony)
+    (:foreign-key :apiary-pollination-operations/governorId))
+
+  (action :apiary-pollination-operations/log-colony-health
+    (:target :apiary-pollination-operations/ColonyHealthLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new colony health observation from robot telemetry into the append-only log."))
+
+  (action :apiary-pollination-operations/schedule-pollination-route
+    (:target :apiary-pollination-operations/PollinationRoute)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a pollination route assignment linking a colony to a target site."))
+
+  (action :apiary-pollination-operations/flag-disease-concern
+    (:target :apiary-pollination-operations/DiseaseConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raise a disease or pest concern flag on a colony, requiring governor review."))
+
+  (action :apiary-pollination-operations/coordinate-harvest
+    (:target :apiary-pollination-operations/HarvestCoordination)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a honey or wax harvest event and append it to the audit ledger."))
+
+  (action :apiary-pollination-operations/transition-governor-state
+    (:target :apiary-pollination-operations/ApiaryOperationsGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Change the operational state of the apiary operations governor actor."))
+
+)
