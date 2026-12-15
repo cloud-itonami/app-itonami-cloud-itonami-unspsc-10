@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-unspsc-1-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiUnspsc10",
+  "ontologySha256": "86e2839cb8451a847377dbb0d46802a168cc26f6a4e530d111c16cec961c1b29",
+  "ontologyMetadataSha256": "4a1e7ed1160947088a1e03c75e75fb5966aeac266d7ba9b3db4bd1effa50ba7f",
+  "sdkTreeSha256": "7105dbf6a636831dcf4a0380dca9dbd3acb93ed1fd626d312ee0e3bb81d1342c",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "82270c8ae4405514580811c9f7e3b20dc0cc4f92783a029f20006b20745b917f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "eab70354ebcac61bd30893307fb14c0338b7252a79276107e3d16b5d6467f2d7"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "173937f533a85eff630f768cf16016b2569400f183e86dc607d507b04e97faf8"
+    },
+    {
+      "path": "sdk/ontology/actions/coordinateHarvest.ts",
+      "sha256": "6cd785bf9fa8a61e7cf869a4bd0a569b89136b36c9adc42b30dd6859908d8e0a"
+    },
+    {
+      "path": "sdk/ontology/actions/flagDiseaseConcern.ts",
+      "sha256": "1ea4d4be13b2ea3b4702f2a40ba025e7f3545f9b4e0a0125a221742fc70179d2"
+    },
+    {
+      "path": "sdk/ontology/actions/logColonyHealth.ts",
+      "sha256": "c73255aa5426492337ecde572152b0fc3f64f87fc2232356fd5e9560a25ba5c0"
+    },
+    {
+      "path": "sdk/ontology/actions/schedulePollinationRoute.ts",
+      "sha256": "b53fdad5c10e1a988887fbe03b6061d20ab90bbb0f0926a807c942722e9fc909"
+    },
+    {
+      "path": "sdk/ontology/actions/transitionGovernorState.ts",
+      "sha256": "6914a2a0803894f153cd9eb51aba6b0bfaec1b4f5c93679052d23846fe357d8c"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b9242546cd4d5f0df8201ee8fe354e84ce959bbb353fba460bd51f4edfa6ac91"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "b8aebc75c6980c2f2debe7bbf4e9817c2dccba3706422017c848b21da00622f0"
+    },
+    {
+      "path": "sdk/ontology/objects/ApiaryColony.ts",
+      "sha256": "6290e201a5db15eb0504dd32f5c46ce1e3863b59e3d5d624e4c19e96a0619b8b"
+    },
+    {
+      "path": "sdk/ontology/objects/ApiaryOperationsGovernor.ts",
+      "sha256": "c44bed160f1259fe114647e4407c5d78146b838c6197525159b97b791eb1a1b0"
+    },
+    {
+      "path": "sdk/ontology/objects/ColonyHealthLog.ts",
+      "sha256": "3fb701c882c597cfd0daf07cbf9588a6b3f79c6586620afe5a10b74cd6014dae"
+    },
+    {
+      "path": "sdk/ontology/objects/DiseaseConcernFlag.ts",
+      "sha256": "2c4b09351385f312b3207a7bdded6766d0ee7c7a0ee17aba79b099c6a8e633af"
+    },
+    {
+      "path": "sdk/ontology/objects/HarvestCoordination.ts",
+      "sha256": "61c70fd7977ce226e03549e6c86bc9b8deac381b22380f3bfc100ff0dbb568b4"
+    },
+    {
+      "path": "sdk/ontology/objects/PollinationRoute.ts",
+      "sha256": "4854364168c0aba3c846ca30743d04157ea914e70e6ba42edfd3dfa3535b6f8a"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
