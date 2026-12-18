@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ApiaryColony } from './ApiaryColony.js';
+import type { Unspsc10SchemeEntry } from './Unspsc10SchemeEntry.js';
+import type { Unspsc10CrosswalkEdge } from './Unspsc10CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,45 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ColonyHealthLog {
+export namespace Unspsc10ConceptNode {
   export type PropertyKeys =
-    | 'capturedAt'
-    | 'colonyId'
-    | 'confidenceLevel'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAnomalous'
-    | 'logEntryId'
-    | 'observationType'
-    | 'sensorReading'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly healthLogs: $SingleLinkAccessor<ApiaryColony>;
+    readonly crosswalkEdges: Unspsc10CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Unspsc10SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapturedAt'
+     *   display name: 'CanonicalLabel'
      */
-    readonly capturedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ColonyId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly colonyId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceLevel'
+     *   display name: 'ClassificationCode'
      */
-    readonly confidenceLevel: $PropType['double'] | undefined;
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,27 +91,33 @@ export namespace ColonyHealthLog {
     /**
      *   property status: active
      *
-     *   display name: 'IsAnomalous'
+     *   display name: 'HierarchyDepth'
      */
-    readonly isAnomalous: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LogEntryId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly logEntryId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservationType'
+     *   display name: 'ParentConceptCode'
      */
-    readonly observationType: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SensorReading'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sensorReading: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +133,35 @@ export namespace ColonyHealthLog {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ColonyHealthLog, ColonyHealthLog.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Unspsc10ConceptNode, Unspsc10ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ColonyHealthLog.Props = keyof ColonyHealthLog.Props,
-  > = $Osdk.Instance<ColonyHealthLog, OPTIONS, K>;
+    K extends keyof Unspsc10ConceptNode.Props = keyof Unspsc10ConceptNode.Props,
+  > = $Osdk.Instance<Unspsc10ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ColonyHealthLog.Props = keyof ColonyHealthLog.Props,
+    K extends keyof Unspsc10ConceptNode.Props = keyof Unspsc10ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ColonyHealthLog extends $ObjectTypeDefinition {
+export interface Unspsc10ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ColonyHealthLog';
-  primaryKeyApiName: 'logEntryId';
+  apiName: 'Unspsc10ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ColonyHealthLog.ObjectSet;
-    props: ColonyHealthLog.Props;
-    linksType: ColonyHealthLog.Links;
-    strictProps: ColonyHealthLog.StrictProps;
-    requiredProps: 'logEntryId';
-    apiName: 'ColonyHealthLog';
-    description: 'An append-only telemetry record of colony health observations captured by the monitoring robot.';
-    displayName: 'Colony Health Log';
+    objectSet: Unspsc10ConceptNode.ObjectSet;
+    props: Unspsc10ConceptNode.Props;
+    linksType: Unspsc10ConceptNode.Links;
+    strictProps: Unspsc10ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Unspsc10ConceptNode';
+    description: 'Deterministic classification node implementing oac.HinmokuBoekiBunrui.';
+    displayName: 'UNSPSC-10 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,36 +169,43 @@ export interface ColonyHealthLog extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      healthLogs: $ObjectMetadata.Link<ApiaryColony, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Unspsc10CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Unspsc10SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'logEntryId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CapturedAt'
+       *   display name: 'CanonicalLabel'
        */
-      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ColonyId'
+       *   display name: 'CanonicalTargetId'
        */
-      colonyId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceLevel'
+       *   display name: 'ClassificationCode'
        */
-      confidenceLevel: $PropertyDef<'double', 'nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +233,33 @@ export interface ColonyHealthLog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAnomalous'
+       *   display name: 'HierarchyDepth'
        */
-      isAnomalous: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LogEntryId'
+       *   display name: 'OntologyVerificationState'
        */
-      logEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservationType'
+       *   display name: 'ParentConceptCode'
        */
-      observationType: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SensorReading'
+       *   display name: 'RepositoryAnchorId'
        */
-      sensorReading: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +273,21 @@ export interface ColonyHealthLog extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ColonyHealthLog';
+    rid: 'ri.Unspsc10ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'logEntryId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ColonyHealthLog = {
+export const Unspsc10ConceptNode = {
   type: 'object',
-  apiName: 'ColonyHealthLog',
+  apiName: 'Unspsc10ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'logEntryId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ColonyHealthLog',
+    rid: 'ri.Unspsc10ConceptNode',
   },
-} satisfies ColonyHealthLog & { internalDoNotUseMetadata: { rid: string } } as ColonyHealthLog;
+} satisfies Unspsc10ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Unspsc10ConceptNode;

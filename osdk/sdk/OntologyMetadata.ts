@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/apiary-pollination-operations-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/unspsc-10-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-unspsc-1-v1';
 /**
