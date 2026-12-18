@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ApiaryColony } from './ApiaryColony.js';
+import type { Unspsc10ConceptNode } from './Unspsc10ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace HarvestCoordination {
+export namespace Unspsc10CrosswalkEdge {
   export type PropertyKeys =
-    | 'colonyId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'harvestedAt'
-    | 'harvestId'
-    | 'isAuditLedgerEntry'
-    | 'productType'
-    | 'quantityGrams'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly harvestEvents: $SingleLinkAccessor<ApiaryColony>;
+    readonly sourceConcept: $SingleLinkAccessor<Unspsc10ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ColonyId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly colonyId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace HarvestCoordination {
     /**
      *   property status: active
      *
-     *   display name: 'HarvestedAt'
+     *   display name: 'MappingRelation'
      */
-    readonly harvestedAt: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HarvestId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly harvestId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsAuditLedgerEntry'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isAuditLedgerEntry: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductType'
+     *   display name: 'TargetConceptCode'
      */
-    readonly productType: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuantityGrams'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly quantityGrams: $PropType['integer'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace HarvestCoordination {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<HarvestCoordination, HarvestCoordination.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Unspsc10CrosswalkEdge, Unspsc10CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HarvestCoordination.Props = keyof HarvestCoordination.Props,
-  > = $Osdk.Instance<HarvestCoordination, OPTIONS, K>;
+    K extends keyof Unspsc10CrosswalkEdge.Props = keyof Unspsc10CrosswalkEdge.Props,
+  > = $Osdk.Instance<Unspsc10CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HarvestCoordination.Props = keyof HarvestCoordination.Props,
+    K extends keyof Unspsc10CrosswalkEdge.Props = keyof Unspsc10CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface HarvestCoordination extends $ObjectTypeDefinition {
+export interface Unspsc10CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'HarvestCoordination';
-  primaryKeyApiName: 'harvestId';
+  apiName: 'Unspsc10CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: HarvestCoordination.ObjectSet;
-    props: HarvestCoordination.Props;
-    linksType: HarvestCoordination.Links;
-    strictProps: HarvestCoordination.StrictProps;
-    requiredProps: 'harvestId';
-    apiName: 'HarvestCoordination';
-    description: 'A record coordinating honey and wax harvest activities from a colony.';
-    displayName: 'Harvest Coordination';
+    objectSet: Unspsc10CrosswalkEdge.ObjectSet;
+    props: Unspsc10CrosswalkEdge.Props;
+    linksType: Unspsc10CrosswalkEdge.Links;
+    strictProps: Unspsc10CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Unspsc10CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting UNSPSC-10 concepts to external registries.';
+    displayName: 'UNSPSC-10 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,42 @@ export interface HarvestCoordination extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      harvestEvents: $ObjectMetadata.Link<ApiaryColony, false>;
+      sourceConcept: $ObjectMetadata.Link<Unspsc10ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'harvestId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ColonyId'
+       *   display name: 'CanonicalTargetId'
        */
-      colonyId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface HarvestCoordination extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HarvestedAt'
+       *   display name: 'MappingRelation'
        */
-      harvestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HarvestId'
+       *   display name: 'OntologyVerificationState'
        */
-      harvestId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsAuditLedgerEntry'
+       *   display name: 'RepositoryAnchorId'
        */
-      isAuditLedgerEntry: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductType'
+       *   display name: 'TargetConceptCode'
        */
-      productType: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuantityGrams'
+       *   display name: 'TargetSchemeCode'
        */
-      quantityGrams: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface HarvestCoordination extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.HarvestCoordination';
+    rid: 'ri.Unspsc10CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'harvestId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const HarvestCoordination = {
+export const Unspsc10CrosswalkEdge = {
   type: 'object',
-  apiName: 'HarvestCoordination',
+  apiName: 'Unspsc10CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'harvestId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.HarvestCoordination',
+    rid: 'ri.Unspsc10CrosswalkEdge',
   },
-} satisfies HarvestCoordination & { internalDoNotUseMetadata: { rid: string } } as HarvestCoordination;
+} satisfies Unspsc10CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Unspsc10CrosswalkEdge;

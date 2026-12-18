@@ -1,42 +1,34 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-unspsc-1-v1",
   "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiUnspsc10",
-  "ontologySha256": "07dbda066318c9f7c1b044c5ca3aad297517bd13b38bf99a7800ad5fb4f02e25",
-  "ontologyMetadataSha256": "513160f3226fd59049ffd43d8f9103202a6e31d4ed7d3cf2341738b403aeb04f",
-  "sdkTreeSha256": "817448bb593632a19f1b6a6ba0697dbb3b3f04adb6b32b256684b1f4552c067c",
-  "fileCount": 19,
+  "ontologySha256": "b9779f038a058c0ab44165211d2d5bd0e63c1dc4fd853d96633ee33330e316fe",
+  "ontologyMetadataSha256": "598b5a14d6853c5cd9b45f421362ad5e10803ed4c7ae625a8a8224aeb981ab03",
+  "sdkTreeSha256": "140161ccb13bd0d7f4b66a451f32e8e29234c621aab691e9b1c92b018ac7317c",
+  "fileCount": 17,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "82270c8ae4405514580811c9f7e3b20dc0cc4f92783a029f20006b20745b917f"
+      "sha256": "856d881060c30213e03c64c03f50b6f808d09c09bd51c81004b2531f712b42da"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "eab70354ebcac61bd30893307fb14c0338b7252a79276107e3d16b5d6467f2d7"
+      "sha256": "532711e4425ca0f5a3cbc8f8371b12bb37d373726ea98c5d5b34e0d6561298d2"
     },
     {
       "path": "sdk/ontology/actions.ts",
-      "sha256": "173937f533a85eff630f768cf16016b2569400f183e86dc607d507b04e97faf8"
+      "sha256": "086a4b07bcb80a462cb8cf34ac93f890d7179780e6a469707329754b1a516aef"
     },
     {
-      "path": "sdk/ontology/actions/coordinateHarvest.ts",
-      "sha256": "6cd785bf9fa8a61e7cf869a4bd0a569b89136b36c9adc42b30dd6859908d8e0a"
+      "path": "sdk/ontology/actions/confirmTaxonomyScheme.ts",
+      "sha256": "15d001c4a9839b1f5ec7b41399ca2e876ac0eff058dd06969be3f73452afbeda"
     },
     {
-      "path": "sdk/ontology/actions/flagDiseaseConcern.ts",
-      "sha256": "1ea4d4be13b2ea3b4702f2a40ba025e7f3545f9b4e0a0125a221742fc70179d2"
+      "path": "sdk/ontology/actions/recordCrosswalkEdge.ts",
+      "sha256": "8e0d80b753a2820effee312c162bd405b5c7f4291b14680e270219d206a6023f"
     },
     {
-      "path": "sdk/ontology/actions/logColonyHealth.ts",
-      "sha256": "c73255aa5426492337ecde572152b0fc3f64f87fc2232356fd5e9560a25ba5c0"
-    },
-    {
-      "path": "sdk/ontology/actions/schedulePollinationRoute.ts",
-      "sha256": "b53fdad5c10e1a988887fbe03b6061d20ab90bbb0f0926a807c942722e9fc909"
-    },
-    {
-      "path": "sdk/ontology/actions/transitionGovernorState.ts",
-      "sha256": "6914a2a0803894f153cd9eb51aba6b0bfaec1b4f5c93679052d23846fe357d8c"
+      "path": "sdk/ontology/actions/registerConceptNode.ts",
+      "sha256": "932b7f6ab3e708b5a4ac128e864046ae7fa1d35e6ac4319ac3a78d30fe70be53"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +40,35 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "d3b1cc83d8e5969ce7b55e12d97657318114cca8a8d3235b980dd9603bf35564"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "b8aebc75c6980c2f2debe7bbf4e9817c2dccba3706422017c848b21da00622f0"
+      "sha256": "b4302f6ab3d10c715ebe093beaa846b5df9da3f7c8a777a03471598e6a869a59"
     },
     {
-      "path": "sdk/ontology/objects/ApiaryColony.ts",
-      "sha256": "6290e201a5db15eb0504dd32f5c46ce1e3863b59e3d5d624e4c19e96a0619b8b"
+      "path": "sdk/ontology/objects/BunruiTaikeiScheme.ts",
+      "sha256": "b0bd873bdbf34cfadc4b38002d28668caa12368039337e133d91d382c1dbba22"
     },
     {
-      "path": "sdk/ontology/objects/ApiaryOperationsGovernor.ts",
-      "sha256": "c44bed160f1259fe114647e4407c5d78146b838c6197525159b97b791eb1a1b0"
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "ecc3d4f5804c1b084c40f40240b94136ca1b3055793086db75300f9c9329d9ac"
     },
     {
-      "path": "sdk/ontology/objects/ColonyHealthLog.ts",
-      "sha256": "3fb701c882c597cfd0daf07cbf9588a6b3f79c6586620afe5a10b74cd6014dae"
+      "path": "sdk/ontology/objects/Unspsc10ConceptNode.ts",
+      "sha256": "5ec6513fa6ee12dd640335d528e797de0d4ca6c1d2817ba5747b35321d8ff654"
     },
     {
-      "path": "sdk/ontology/objects/DiseaseConcernFlag.ts",
-      "sha256": "2c4b09351385f312b3207a7bdded6766d0ee7c7a0ee17aba79b099c6a8e633af"
+      "path": "sdk/ontology/objects/Unspsc10CrosswalkEdge.ts",
+      "sha256": "bf4cb6357f91a6dbea74bb6fa9f2b9e7cd2d05473578f35b89847ec4a053f008"
     },
     {
-      "path": "sdk/ontology/objects/HarvestCoordination.ts",
-      "sha256": "61c70fd7977ce226e03549e6c86bc9b8deac381b22380f3bfc100ff0dbb568b4"
+      "path": "sdk/ontology/objects/Unspsc10Receipt.ts",
+      "sha256": "2de7f9442cd86a7d4e777bb8869ff86c3e4ff192b1d5559e4a5c8f8f8e3438e4"
     },
     {
-      "path": "sdk/ontology/objects/PollinationRoute.ts",
-      "sha256": "4854364168c0aba3c846ca30743d04157ea914e70e6ba42edfd3dfa3535b6f8a"
+      "path": "sdk/ontology/objects/Unspsc10SchemeEntry.ts",
+      "sha256": "539d688f84fafcdd7a73986bdf2c29a527a6e74b299d9c3c423259c6a2ce9e08"
     },
     {
       "path": "sdk/ontology/queries.ts",

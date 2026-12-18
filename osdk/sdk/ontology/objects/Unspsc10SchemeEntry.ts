@@ -1,11 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ColonyHealthLog } from './ColonyHealthLog.js';
-import type { PollinationRoute } from './PollinationRoute.js';
-import type { DiseaseConcernFlag } from './DiseaseConcernFlag.js';
-import type { HarvestCoordination } from './HarvestCoordination.js';
-import type { ApiaryOperationsGovernor } from './ApiaryOperationsGovernor.js';
+import type { Unspsc10ConceptNode } from './Unspsc10ConceptNode.js';
+import type { Unspsc10Receipt } from './Unspsc10Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,51 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ApiaryColony {
+export namespace Unspsc10SchemeEntry {
   export type PropertyKeys =
-    | 'colonyHealthScore'
-    | 'colonyId'
-    | 'colonyName'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'hiveLocation'
-    | 'isQuarantineFlagged'
-    | 'lastInspection'
-    | 'routeId'
-    | 'speciesCode'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedRoutes: $SingleLinkAccessor<PollinationRoute>;
-    readonly colony: ColonyHealthLog.ObjectSet;
-    readonly colonyViaDiseaseConcernFlags: DiseaseConcernFlag.ObjectSet;
-    readonly colonyViaHarvestEvents: HarvestCoordination.ObjectSet;
-    readonly overseenColonies: $SingleLinkAccessor<ApiaryOperationsGovernor>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Unspsc10ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Unspsc10Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ColonyHealthScore'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly colonyHealthScore: $PropType['double'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ColonyId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly colonyId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ColonyName'
+     *   display name: 'CodebookDigest'
      */
-    readonly colonyName: $PropType['string'] | undefined;
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -91,39 +88,33 @@ export namespace ApiaryColony {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HiveLocation'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly hiveLocation: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsQuarantineFlagged'
+     *   display name: 'RevisionLabel'
      */
-    readonly isQuarantineFlagged: $PropType['boolean'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspection'
+     *   display name: 'SchemeCode'
      */
-    readonly lastInspection: $PropType['timestamp'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RouteId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly routeId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SpeciesCode'
-     */
-    readonly speciesCode: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -139,35 +130,35 @@ export namespace ApiaryColony {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ApiaryColony, ApiaryColony.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Unspsc10SchemeEntry, Unspsc10SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ApiaryColony.Props = keyof ApiaryColony.Props,
-  > = $Osdk.Instance<ApiaryColony, OPTIONS, K>;
+    K extends keyof Unspsc10SchemeEntry.Props = keyof Unspsc10SchemeEntry.Props,
+  > = $Osdk.Instance<Unspsc10SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ApiaryColony.Props = keyof ApiaryColony.Props,
+    K extends keyof Unspsc10SchemeEntry.Props = keyof Unspsc10SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ApiaryColony extends $ObjectTypeDefinition {
+export interface Unspsc10SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ApiaryColony';
-  primaryKeyApiName: 'colonyId';
+  apiName: 'Unspsc10SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ApiaryColony.ObjectSet;
-    props: ApiaryColony.Props;
-    linksType: ApiaryColony.Links;
-    strictProps: ApiaryColony.StrictProps;
-    requiredProps: 'colonyId';
-    apiName: 'ApiaryColony';
-    description: 'A managed bee colony with health status, location, and species classification.';
-    displayName: 'Apiary Colony';
+    objectSet: Unspsc10SchemeEntry.ObjectSet;
+    props: Unspsc10SchemeEntry.Props;
+    linksType: Unspsc10SchemeEntry.Links;
+    strictProps: Unspsc10SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Unspsc10SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (UNSPSC-10).';
+    displayName: 'UNSPSC-10 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -175,40 +166,39 @@ export interface ApiaryColony extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedRoutes: $ObjectMetadata.Link<PollinationRoute, false>;
-      colony: $ObjectMetadata.Link<ColonyHealthLog, true>;
-      colonyViaDiseaseConcernFlags: $ObjectMetadata.Link<DiseaseConcernFlag, true>;
-      colonyViaHarvestEvents: $ObjectMetadata.Link<HarvestCoordination, true>;
-      overseenColonies: $ObjectMetadata.Link<ApiaryOperationsGovernor, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Unspsc10ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Unspsc10Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'colonyId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ColonyHealthScore'
+       *   display name: 'CanonicalParentScheme'
        */
-      colonyHealthScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ColonyId'
+       *   display name: 'CanonicalTargetId'
        */
-      colonyId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ColonyName'
+       *   display name: 'CodebookDigest'
        */
-      colonyName: $PropertyDef<'string', 'nullable', 'single'>;
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,39 +226,33 @@ export interface ApiaryColony extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'OntologyVerificationState'
        */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HiveLocation'
+       *   display name: 'RepositoryAnchorId'
        */
-      hiveLocation: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsQuarantineFlagged'
+       *   display name: 'RevisionLabel'
        */
-      isQuarantineFlagged: $PropertyDef<'boolean', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspection'
+       *   display name: 'SchemeCode'
        */
-      lastInspection: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RouteId'
+       *   display name: 'SchemeEntryId'
        */
-      routeId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SpeciesCode'
-       */
-      speciesCode: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -282,21 +266,21 @@ export interface ApiaryColony extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ApiaryColony';
+    rid: 'ri.Unspsc10SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'colonyId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ApiaryColony = {
+export const Unspsc10SchemeEntry = {
   type: 'object',
-  apiName: 'ApiaryColony',
+  apiName: 'Unspsc10SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'colonyId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ApiaryColony',
+    rid: 'ri.Unspsc10SchemeEntry',
   },
-} satisfies ApiaryColony & { internalDoNotUseMetadata: { rid: string } } as ApiaryColony;
+} satisfies Unspsc10SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Unspsc10SchemeEntry;

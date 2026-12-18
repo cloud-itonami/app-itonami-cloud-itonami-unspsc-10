@@ -1,7 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
   defineLink,
   defineObject,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -29,297 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-// Governance shell: west-manifest gov/DomainGovernedArtifact from ./governance-core.mts (codex:awai-network-oac-wave4),
-// instead of a per-repository copy.
-import {
-  domainGovernedArtifact,
-  governedInterfaceMapping,
-  sptEgressPermitted,
-  sptExecutionMode,
-  sptGovernanceStatus,
-  sptValidationDigest,
-} from "./governance-core.mts";
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
+  apiName: "validationDigest",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptExecutionMode = importSharedPropertyType({
+  apiName: "executionMode",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptEgressPermitted = importSharedPropertyType({
+  apiName: "egressPermitted",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
+});
 
-export { domainGovernedArtifact, sptEgressPermitted, sptExecutionMode, sptGovernanceStatus, sptValidationDigest };
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
+  },
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-const interfaceMapping = governedInterfaceMapping;
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-export const objApiaryColony = defineObject({
-  apiName: "ApiaryColony",
-  displayName: "Apiary Colony",
-  pluralDisplayName: "Apiary Colonys",
-  description: "A managed bee colony with health status, location, and species classification.",
-  primaryKeyPropertyApiName: "colonyId",
-  titlePropertyApiName: "colonyId",
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+const interfaceMapping = [
+  {
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
+    propertyMapping: [
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
+    ],
+  },
+];
+
+export const objUnspsc10SchemeEntry = defineObject({
+  apiName: "Unspsc10SchemeEntry",
+  displayName: "UNSPSC-10 Scheme Entry",
+  pluralDisplayName: "UNSPSC-10 Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (UNSPSC-10).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    colonyId: str(),
-    colonyName: str(),
-    speciesCode: str(),
-    hiveLocation: str(),
-    colonyHealthScore: dbl(),
-    isQuarantineFlagged: bool(),
-    lastInspection: ts(),
-    routeId: str(),
-    governorId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objPollinationRoute = defineObject({
-  apiName: "PollinationRoute",
-  displayName: "Pollination Route",
-  pluralDisplayName: "Pollination Routes",
-  description: "A scheduled pollination service route connecting apiary colonies to target sites.",
-  primaryKeyPropertyApiName: "routeId",
-  titlePropertyApiName: "routeId",
+export const objUnspsc10ConceptNode = defineObject({
+  apiName: "Unspsc10ConceptNode",
+  displayName: "UNSPSC-10 Concept Node",
+  pluralDisplayName: "UNSPSC-10 Concept Nodes",
+  description: "Deterministic classification node implementing oac.HinmokuBoekiBunrui.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    routeId: str(),
-    routeName: str(),
-    targetSiteAddress: str(),
-    scheduledStart: ts(),
-    scheduledEnd: ts(),
-    estimatedYield: dbl(),
-    isRouteActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objColonyHealthLog = defineObject({
-  apiName: "ColonyHealthLog",
-  displayName: "Colony Health Log",
-  pluralDisplayName: "Colony Health Logs",
-  description: "An append-only telemetry record of colony health observations captured by the monitoring robot.",
-  primaryKeyPropertyApiName: "logEntryId",
-  titlePropertyApiName: "logEntryId",
+export const objUnspsc10CrosswalkEdge = defineObject({
+  apiName: "Unspsc10CrosswalkEdge",
+  displayName: "UNSPSC-10 Crosswalk Edge",
+  pluralDisplayName: "UNSPSC-10 Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting UNSPSC-10 concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    logEntryId: str(),
-    observationType: str(),
-    sensorReading: dbl(),
-    confidenceLevel: dbl(),
-    capturedAt: ts(),
-    isAnomalous: bool(),
-    colonyId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objDiseaseConcernFlag = defineObject({
-  apiName: "DiseaseConcernFlag",
-  displayName: "Disease Concern Flag",
-  pluralDisplayName: "Disease Concern Flags",
-  description: "A governance-gated flag raised when disease or pest indicators are detected.",
-  primaryKeyPropertyApiName: "flagId",
-  titlePropertyApiName: "flagId",
+export const objUnspsc10Receipt = defineObject({
+  apiName: "Unspsc10Receipt",
+  displayName: "UNSPSC-10 Yataverse Receipt",
+  pluralDisplayName: "UNSPSC-10 Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for UNSPSC-10.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    flagId: str(),
-    concernType: str(),
-    severityLevel: int(),
-    raisedAt: ts(),
-    isResolved: bool(),
-    governorApprovalRef: str(),
-    colonyId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
+    verifiedAt: ts(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objHarvestCoordination = defineObject({
-  apiName: "HarvestCoordination",
-  displayName: "Harvest Coordination",
-  pluralDisplayName: "Harvest Coordinations",
-  description: "A record coordinating honey and wax harvest activities from a colony.",
-  primaryKeyPropertyApiName: "harvestId",
-  titlePropertyApiName: "harvestId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    harvestId: str(),
-    productType: str(),
-    quantityGrams: int(),
-    harvestedAt: ts(),
-    isAuditLedgerEntry: bool(),
-    colonyId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objApiaryOperationsGovernor = defineObject({
-  apiName: "ApiaryOperationsGovernor",
-  displayName: "Apiary Operations Governor",
-  pluralDisplayName: "Apiary Operations Governors",
-  description: "The governance actor that gates operations, enforces policy, and maintains the audit ledger.",
-  primaryKeyPropertyApiName: "governorId",
-  titlePropertyApiName: "governorId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    governorId: str(),
-    governorState: str(),
-    policyVersion: str(),
-    lastStateTransition: ts(),
-    auditLedgerEntries: int(),
-    isRoboticsEnabled: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkColonyHealthLogs = defineLink({
-  apiName: "colonyHealthLogs",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objApiaryColony,
+    object: objUnspsc10SchemeEntry,
     metadata: {
-      apiName: "colony",
-      displayName: "colony",
-      pluralDisplayName: "colony",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objColonyHealthLog,
+    object: objUnspsc10ConceptNode,
     metadata: {
-      apiName: "healthLogs",
-      displayName: "healthLogs",
-      pluralDisplayName: "healthLogs",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "colonyId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkRouteAssignedColony = defineLink({
-  apiName: "routeAssignedColony",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objPollinationRoute,
+    object: objUnspsc10ConceptNode,
     metadata: {
-      apiName: "assignedColony",
-      displayName: "assignedColony",
-      pluralDisplayName: "assignedColony",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objApiaryColony,
+    object: objUnspsc10CrosswalkEdge,
     metadata: {
-      apiName: "assignedRoutes",
-      displayName: "assignedRoutes",
-      pluralDisplayName: "assignedRoutes",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "routeId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkDiseaseConcernFlags = defineLink({
-  apiName: "diseaseConcernFlags",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objApiaryColony,
+    object: objUnspsc10SchemeEntry,
     metadata: {
-      apiName: "colonyViaDiseaseConcernFlags",
-      displayName: "colonyViaDiseaseConcernFlags",
-      pluralDisplayName: "colonyViaDiseaseConcernFlags",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objDiseaseConcernFlag,
+    object: objUnspsc10Receipt,
     metadata: {
-      apiName: "concernFlags",
-      displayName: "concernFlags",
-      pluralDisplayName: "concernFlags",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "colonyId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkHarvestEvents = defineLink({
-  apiName: "harvestEvents",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "unspsc10ToRepositoryAnchor",
   one: {
-    object: objApiaryColony,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "colonyViaHarvestEvents",
-      displayName: "colonyViaHarvestEvents",
-      pluralDisplayName: "colonyViaHarvestEvents",
+      apiName: "unspsc10GovernedRecords",
+      displayName: "unspsc10GovernedRecords",
+      pluralDisplayName: "unspsc10GovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objHarvestCoordination,
+    object: objUnspsc10SchemeEntry,
     metadata: {
-      apiName: "harvestEvents",
-      displayName: "harvestEvents",
-      pluralDisplayName: "harvestEvents",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "colonyId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkGovernorOverseesColony = defineLink({
-  apiName: "governorOverseesColony",
+export const linkToCanonicalParent = defineLink({
+  apiName: "unspsc10ToCanonicalParent",
   one: {
-    object: objApiaryOperationsGovernor,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "governor",
-      displayName: "governor",
-      pluralDisplayName: "governor",
+      apiName: "unspsc10SchemeItems",
+      displayName: "unspsc10SchemeItems",
+      pluralDisplayName: "unspsc10SchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objApiaryColony,
+    object: objUnspsc10SchemeEntry,
     metadata: {
-      apiName: "overseenColonies",
-      displayName: "overseenColonies",
-      pluralDisplayName: "overseenColonies",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "governorId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionLogColonyHealth = defineCreateObjectAction({
-  objectType: objColonyHealthLog,
-  apiName: "log-colony-health",
-  displayName: "Log Colony Health",
-  description: "Record a new colony health observation from robot telemetry into the append-only log.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objUnspsc10SchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm UNSPSC-10 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    logEntryId: reqStr(),
-    observationType: reqStr(),
-    sensorReading: reqDbl(),
-    confidenceLevel: reqDbl(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -328,17 +363,17 @@ export const actionLogColonyHealth = defineCreateObjectAction({
   },
 });
 
-export const actionSchedulePollinationRoute = defineCreateObjectAction({
-  objectType: objPollinationRoute,
-  apiName: "schedule-pollination-route",
-  displayName: "Schedule Pollination Route",
-  description: "Create or update a pollination route assignment linking a colony to a target site.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objUnspsc10ConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a UNSPSC-10 concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    routeId: reqStr(),
-    routeName: reqStr(),
-    targetSiteAddress: reqStr(),
-    scheduledStart: reqTs(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -347,55 +382,17 @@ export const actionSchedulePollinationRoute = defineCreateObjectAction({
   },
 });
 
-export const actionFlagDiseaseConcern = defineCreateObjectAction({
-  objectType: objDiseaseConcernFlag,
-  apiName: "flag-disease-concern",
-  displayName: "Flag Disease Concern",
-  description: "Raise a disease or pest concern flag on a colony, requiring governor review.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objUnspsc10CrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from UNSPSC-10.",
   status: "active",
   parameterConfiguration: {
-    flagId: reqStr(),
-    concernType: reqStr(),
-    severityLevel: reqInt(),
-    raisedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionCoordinateHarvest = defineCreateObjectAction({
-  objectType: objHarvestCoordination,
-  apiName: "coordinate-harvest",
-  displayName: "Coordinate Harvest",
-  description: "Record a honey or wax harvest event and append it to the audit ledger.",
-  status: "active",
-  parameterConfiguration: {
-    harvestId: reqStr(),
-    productType: reqStr(),
-    quantityGrams: reqInt(),
-    harvestedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionTransitionGovernorState = defineCreateObjectAction({
-  objectType: objApiaryOperationsGovernor,
-  apiName: "transition-governor-state",
-  displayName: "Transition Governor State",
-  description: "Change the operational state of the apiary operations governor actor.",
-  status: "active",
-  parameterConfiguration: {
-    governorId: reqStr(),
-    governorState: reqStr(),
-    policyVersion: reqStr(),
-    lastStateTransition: reqTs(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

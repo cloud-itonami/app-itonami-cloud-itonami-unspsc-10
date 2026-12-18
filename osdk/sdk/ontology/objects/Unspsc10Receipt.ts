@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ApiaryColony } from './ApiaryColony.js';
+import type { Unspsc10SchemeEntry } from './Unspsc10SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PollinationRoute {
+export namespace Unspsc10Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'estimatedYield'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRouteActive'
-    | 'routeId'
-    | 'routeName'
-    | 'scheduledEnd'
-    | 'scheduledStart'
-    | 'targetSiteAddress'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assignedColony: ApiaryColony.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Unspsc10SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,12 +58,6 @@ export namespace PollinationRoute {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedYield'
-     */
-    readonly estimatedYield: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -69,39 +70,39 @@ export namespace PollinationRoute {
     /**
      *   property status: active
      *
-     *   display name: 'IsRouteActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isRouteActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RouteId'
+     *   display name: 'ReceiptId'
      */
-    readonly routeId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RouteName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly routeName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledEnd'
+     *   display name: 'RootCid'
      */
-    readonly scheduledEnd: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledStart'
+     *   display name: 'SchemeEntryId'
      */
-    readonly scheduledStart: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetSiteAddress'
+     *   display name: 'StorageBackend'
      */
-    readonly targetSiteAddress: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace PollinationRoute {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PollinationRoute, PollinationRoute.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Unspsc10Receipt, Unspsc10Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PollinationRoute.Props = keyof PollinationRoute.Props,
-  > = $Osdk.Instance<PollinationRoute, OPTIONS, K>;
+    K extends keyof Unspsc10Receipt.Props = keyof Unspsc10Receipt.Props,
+  > = $Osdk.Instance<Unspsc10Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PollinationRoute.Props = keyof PollinationRoute.Props,
+    K extends keyof Unspsc10Receipt.Props = keyof Unspsc10Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PollinationRoute extends $ObjectTypeDefinition {
+export interface Unspsc10Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PollinationRoute';
-  primaryKeyApiName: 'routeId';
+  apiName: 'Unspsc10Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PollinationRoute.ObjectSet;
-    props: PollinationRoute.Props;
-    linksType: PollinationRoute.Links;
-    strictProps: PollinationRoute.StrictProps;
-    requiredProps: 'routeId';
-    apiName: 'PollinationRoute';
-    description: 'A scheduled pollination service route connecting apiary colonies to target sites.';
-    displayName: 'Pollination Route';
+    objectSet: Unspsc10Receipt.ObjectSet;
+    props: Unspsc10Receipt.Props;
+    linksType: Unspsc10Receipt.Links;
+    strictProps: Unspsc10Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Unspsc10Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for UNSPSC-10.';
+    displayName: 'UNSPSC-10 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface PollinationRoute extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedColony: $ObjectMetadata.Link<ApiaryColony, true>;
+      schemeEntry: $ObjectMetadata.Link<Unspsc10SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'routeId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,12 +193,6 @@ export interface PollinationRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedYield'
-       */
-      estimatedYield: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -198,39 +205,39 @@ export interface PollinationRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRouteActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isRouteActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RouteId'
+       *   display name: 'ReceiptId'
        */
-      routeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RouteName'
+       *   display name: 'RepositoryAnchorId'
        */
-      routeName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledEnd'
+       *   display name: 'RootCid'
        */
-      scheduledEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledStart'
+       *   display name: 'SchemeEntryId'
        */
-      scheduledStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetSiteAddress'
+       *   display name: 'StorageBackend'
        */
-      targetSiteAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface PollinationRoute extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PollinationRoute';
+    rid: 'ri.Unspsc10Receipt';
     status: 'ACTIVE';
-    titleProperty: 'routeId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PollinationRoute = {
+export const Unspsc10Receipt = {
   type: 'object',
-  apiName: 'PollinationRoute',
+  apiName: 'Unspsc10Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'routeId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PollinationRoute',
+    rid: 'ri.Unspsc10Receipt',
   },
-} satisfies PollinationRoute & { internalDoNotUseMetadata: { rid: string } } as PollinationRoute;
+} satisfies Unspsc10Receipt & { internalDoNotUseMetadata: { rid: string } } as Unspsc10Receipt;
